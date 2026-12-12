@@ -211,7 +211,6 @@ advance_mode = 2
 advance_expression = "can_see_player()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_erta8"]
-advance_mode = 2
 advance_expression = "not can_see_player()"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ww8v4"]
@@ -230,7 +229,7 @@ states/idle/position = Vector2(421, 100)
 transitions = ["Start", "idle", SubResource("AnimationNodeStateMachineTransition_5gx0a"), "idle", "chase", SubResource("AnimationNodeStateMachineTransition_grp10"), "chase", "idle", SubResource("AnimationNodeStateMachineTransition_erta8"), "hit", "idle", SubResource("AnimationNodeStateMachineTransition_ww8v4")]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dwjmf"]
-graph_offset = Vector2(-343.88434, 91.95867)
+graph_offset = Vector2(-268.12396, 53.652893)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_grp10")
 nodes/StateMachine/position = Vector2(-37.370052, 183.87001)
 node_connections = [&"output", 0, &"StateMachine"]
@@ -292,5 +291,15 @@ metadata/_custom_type_script = "uid://bnl8p54axtwlx"
 position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_ww8v4")
 debug_color = Color(0.69012725, 0.49211872, 0.22322264, 0.41960785)
+
+[node name="Center" type="Marker2D" parent="." unique_id=68771215]
+position = Vector2(0, -8)
+
+[node name="NavigationMarker2D" type="Marker2D" parent="." unique_id=1150547339]
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="NavigationMarker2D" unique_id=1467122661]
+path_desired_distance = 4.0
+target_desired_distance = 4.0
+debug_enabled = true
 
 [connection signal="hurt" from="Hurtbox" to="." method="_on_hurt"]

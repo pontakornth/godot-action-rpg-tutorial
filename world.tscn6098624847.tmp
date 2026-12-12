@@ -1,0 +1,119 @@
+[gd_scene format=4 uid="uid://dmunh88nsktp1"]
+
+[ext_resource type="PackedScene" uid="uid://cl44q33d685kk" path="res://player/player.tscn" id="1_f3sb7"]
+[ext_resource type="TileSet" uid="uid://cs3sec040ewg7" path="res://world/dirt_tileset.tres" id="2_dwbse"]
+[ext_resource type="Texture2D" uid="uid://c3c7dy6w4vmmn" path="res://world/grass_background.png" id="2_fj7yv"]
+[ext_resource type="TileSet" uid="uid://dplhvuxgt8l7e" path="res://world/cliff_tileset.tres" id="3_dwbse"]
+[ext_resource type="PackedScene" uid="uid://checul6jrgd68" path="res://world/bush.tscn" id="3_tlwt5"]
+[ext_resource type="PackedScene" uid="uid://dx27eulsghspb" path="res://world/tree.tscn" id="4_aqk2v"]
+[ext_resource type="PackedScene" uid="uid://bk63gopp4npy3" path="res://world/grass.tscn" id="7_pkg7o"]
+[ext_resource type="PackedScene" uid="uid://bovtkuwvtkb6p" path="res://enemies/bat_enemy.tscn" id="8_gbfbk"]
+[ext_resource type="Script" uid="uid://0ydu5w1qfrhg" path="res://stats.gd" id="9_ioo17"]
+[ext_resource type="PackedScene" uid="uid://dgnqc1vqj1vgv" path="res://ui/hearts_ui.tscn" id="10_wse8f"]
+[ext_resource type="AudioStream" uid="uid://0tdqg21io887" path="res://music_and_sounds/music.mp3" id="11_ic0uy"]
+[ext_resource type="PackedScene" uid="uid://bis30yfh0sqo0" path="res://pauser.tscn" id="12_k3n1d"]
+
+[sub_resource type="Resource" id="Resource_k3n1d"]
+resource_local_to_scene = true
+script = ExtResource("9_ioo17")
+health = 3
+max_health = 3
+metadata/_custom_type_script = "uid://0ydu5w1qfrhg"
+
+[sub_resource type="Resource" id="Resource_2o6r5"]
+resource_local_to_scene = true
+script = ExtResource("9_ioo17")
+health = 3
+max_health = 3
+metadata/_custom_type_script = "uid://0ydu5w1qfrhg"
+
+[node name="World" type="Node2D" unique_id=346194493]
+y_sort_enabled = true
+
+[node name="GroundLayer" type="Node2D" parent="." unique_id=255690729]
+z_index = -1000
+
+[node name="Parallax2D" type="Parallax2D" parent="GroundLayer" unique_id=873025298]
+repeat_size = Vector2(320, 192)
+
+[node name="GrassBackground" type="TextureRect" parent="GroundLayer/Parallax2D" unique_id=319603623]
+offset_right = 320.0
+offset_bottom = 192.0
+texture = ExtResource("2_fj7yv")
+stretch_mode = 1
+
+[node name="DirtTileMapLayer" type="TileMapLayer" parent="GroundLayer" unique_id=109530307]
+tile_map_data = PackedByteArray("AAAAAAcAAAAAAAMAAAABAAcAAAABAAMAAAACAAcAAAABAAMAAAADAAcAAAABAAMAAAAEAAcAAAABAAMAAAAFAAcAAAAHAAMAAAAFAAYAAAAEAAAAAAAGAAYAAAAHAAMAAAAGAAUAAAADAAEAAAAGAAQAAAAEAAQAAAAGAAMAAAADAAEAAAAGAAIAAAAEAAAAAAAHAAIAAAAHAAMAAAAHAAEAAAADAAEAAAAHAAAAAAADAAEAAAAHAP//AAADAAAAAAAHAAQAAAABAAMAAAAIAAQAAAABAAMAAAAJAAQAAAABAAMAAAAKAAQAAAABAAMAAAALAAQAAAABAAMAAAAMAAQAAAABAAMAAAANAAQAAAABAAMAAAAOAAQAAAABAAMAAAAPAAQAAAABAAMAAAAQAAQAAAAHAAAAAAAQAAUAAAAEAAIAAAARAAUAAAAFAAAAAAASAAUAAAABAAMAAAATAAUAAAAHAAAAAAATAAYAAAAEAAMAAAAUAAYAAAAGAAAAAAAUAAcAAAAAAAIAAAAVAAcAAAAIAAEAAAAVAAgAAAADAAIAAAARAAYAAAACAAEAAAARAAcAAAACAAEAAAARAAgAAAACAAEAAAARAAkAAAACAAEAAAARAAoAAAACAAEAAAARAAsAAAACAAEAAAARAAwAAAACAAEAAAAQAAYAAAAAAAEAAAAQAAcAAAAAAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAAGAAIAAAAQAAsAAAAGAAEAAAAQAAwAAAAAAAEAAAAQAA0AAAAGAAMAAAAPAA0AAAABAAMAAAAOAA0AAAAEAAMAAAAOAAwAAAADAAEAAAAOAAsAAAAEAAEAAAAPAAsAAAABAAIAAAAPAAoAAAABAAAAAAAOAAoAAAAGAAAAAAANAAoAAAABAAMAAAALAAoAAAABAAMAAAAMAAoAAAABAAMAAAAKAAoAAAAEAAAAAAAKAAsAAAAHAAMAAAAJAAsAAAAEAAAAAAAJAAwAAAADAAEAAAAJAA0AAAAHAAMAAAAIAA0AAAAEAAAAAAAIAA4AAAAHAAMAAAAHAA4AAAABAAMAAAAGAA4AAAAEAAAAAAAGAA8AAAAHAAMAAAAFAA8AAAABAAMAAAAEAA8AAAABAAMAAAADAA8AAAAAAAMAAAACABAAAAACAAMAAAABABAAAAABAAMAAAAAABAAAAAAAAMAAAAeAA4AAAACAAIAAAAeAA0AAAACAAAAAAAdAA4AAAABAAIAAAAdAA0AAAABAAAAAAAcAA4AAAABAAIAAAAcAA0AAAABAAAAAAAbAA4AAAABAAIAAAAbAA0AAAABAAAAAAAaAA4AAAABAAIAAAAaAA0AAAABAAAAAAAZAA4AAAABAAIAAAAZAA0AAAABAAAAAAAYAA4AAAABAAIAAAAYAA0AAAABAAAAAAAXAA4AAAABAAIAAAAXAA0AAAABAAAAAAAWAA4AAAABAAIAAAAWAA0AAAABAAAAAAAVAA4AAAABAAIAAAAVAA0AAAABAAAAAAAUAA4AAAABAAIAAAAUAA0AAAABAAAAAAATAA4AAAAAAAIAAAATAA0AAAAGAAAAAAASAA0AAAABAAMAAAARAA0AAAAFAAMAAAAoAAcAAAACAAIAAAAoAAYAAAACAAAAAAAnAAcAAAABAAIAAAAnAAYAAAABAAAAAAAmAAcAAAABAAIAAAAmAAYAAAABAAAAAAAlAAcAAAABAAIAAAAlAAYAAAABAAAAAAAkAAcAAAABAAIAAAAkAAYAAAABAAAAAAAjAAcAAAABAAIAAAAjAAYAAAABAAAAAAAiAAcAAAABAAIAAAAiAAYAAAABAAAAAAAhAAcAAAABAAIAAAAhAAYAAAABAAAAAAAgAAcAAAABAAIAAAAgAAYAAAABAAAAAAAfAAcAAAABAAIAAAAfAAYAAAABAAAAAAAeAAcAAAABAAIAAAAeAAYAAAABAAAAAAAdAAcAAAABAAIAAAAdAAYAAAABAAAAAAAcAAcAAAABAAIAAAAcAAYAAAABAAAAAAAbAAcAAAABAAIAAAAbAAYAAAABAAAAAAAaAAcAAAABAAIAAAAaAAYAAAABAAAAAAAZAAcAAAABAAIAAAAZAAYAAAABAAAAAAAYAAcAAAABAAIAAAAYAAYAAAABAAAAAAAXAAcAAAABAAIAAAAXAAYAAAABAAAAAAAWAAcAAAABAAIAAAAWAAYAAAABAAAAAAAVAAYAAAABAAAAAAA=")
+tile_set = ExtResource("2_dwbse")
+
+[node name="CliffTileMapLayer" type="TileMapLayer" parent="GroundLayer" unique_id=1600053921]
+tile_map_data = PackedByteArray("AAAMAAkAAgAFAAIAAAAMAAgAAgACAAAAAAALAAkAAgABAAEAAAALAAgAAgABAAAAAAAKAAkAAgABAAEAAAAKAAgAAgABAAAAAAAJAAkAAgAGAAEAAAAJAAgAAgABAAAAAAAIAAkAAgABAAIAAAAIAAgAAgABAAAAAAAHAAkAAgABAAIAAAAHAAgAAgABAAAAAAAQAAoAAgABAAIAAAAQAAkAAgAGAAIAAAAPAAoAAgABAAIAAAAPAAkAAgABAAAAAAAOAAoAAgABAAIAAAAOAAkAAgABAAAAAAANAAoAAgABAAIAAAANAAkAAgABAAAAAAAMAAoAAgABAAIAAAALAAoAAgABAAIAAAAKAAoAAgABAAIAAAAJAAoAAgAAAAIAAAATAAoAAgACAAIAAAATAAkAAgACAAEAAAATAAgAAgACAAEAAAATAAcAAgACAAEAAAATAAYAAgACAAEAAAATAAUAAgACAAAAAAASAAoAAgABAAIAAAASAAkAAgABAAEAAAASAAgAAgABAAEAAAASAAcAAgABAAEAAAASAAYAAgABAAEAAAASAAUAAgABAAAAAAARAAoAAgABAAIAAAARAAkAAgABAAEAAAARAAgAAgABAAEAAAARAAcAAgABAAEAAAARAAYAAgABAAEAAAARAAUAAgABAAAAAAAQAAgAAgAAAAEAAAAQAAcAAgAAAAEAAAAQAAYAAgAAAAEAAAAQAAUAAgAAAAAAAAAGAAsAAgACAAIAAAAGAAoAAgACAAEAAAAGAAkAAgAFAAEAAAAGAAgAAgABAAAAAAAFAAsAAgABAAIAAAAFAAoAAgABAAEAAAAFAAkAAgABAAEAAAAFAAgAAgABAAAAAAAEAAsAAgABAAIAAAAEAAoAAgABAAEAAAAEAAkAAgAGAAIAAAAEAAgAAgAAAAAAAAADAAsAAgABAAIAAAADAAoAAgABAAEAAAADAAkAAgABAAAAAAACAAsAAgABAAIAAAACAAoAAgABAAEAAAACAAkAAgABAAAAAAABAAsAAgAAAAIAAAABAAoAAgAAAAEAAAABAAkAAgAAAAAAAAASAAEAAgABAAIAAAASAAAAAgABAAEAAAARAAEAAgABAAIAAAARAAAAAgABAAEAAAAQAAEAAgABAAIAAAAQAAAAAgABAAEAAAAPAAEAAgABAAIAAAAPAAAAAgABAAEAAAAOAAEAAgABAAIAAAAOAAAAAgABAAEAAAANAAEAAgABAAIAAAANAAAAAgABAAEAAAAMAAEAAgABAAIAAAAMAAAAAgABAAEAAAALAAEAAgAAAAIAAAALAAAAAgAAAAEAAAATAAEAAgACAAIAAAATAAAAAgACAAEAAAATAP//AgACAAAAAAASAP//AgABAAAAAAARAP//AgABAAAAAAAQAP//AgABAAAAAAAPAP//AgABAAAAAAAOAP//AgABAAAAAAANAP//AgABAAAAAAAMAP//AgABAAAAAAALAP//AgAAAAAAAAABAAEAAgACAAIAAAABAAAAAgACAAEAAAABAP//AgACAAAAAAAAAAEAAgABAAIAAAAAAAAAAgABAAEAAAAAAP//AgABAAAAAAD//wEAAgABAAIAAAD//wAAAgABAAEAAAD/////AgABAAAAAAD+/wEAAgABAAIAAAD+/wAAAgABAAEAAAD+////AgABAAAAAAD9/wEAAgAAAAIAAAD9/wAAAgAAAAEAAAD9////AgAAAAAAAAA=")
+tile_set = ExtResource("3_dwbse")
+y_sort_origin = 16
+
+[node name="Player" parent="." unique_id=27763101 instance=ExtResource("1_f3sb7")]
+position = Vector2(110, 57)
+
+[node name="Bush" parent="." unique_id=769093580 instance=ExtResource("3_tlwt5")]
+position = Vector2(38, 97)
+
+[node name="Bush2" parent="." unique_id=1001954870 instance=ExtResource("3_tlwt5")]
+position = Vector2(208, 84)
+
+[node name="Bush3" parent="." unique_id=1466766008 instance=ExtResource("3_tlwt5")]
+position = Vector2(23, 29)
+
+[node name="Bush4" parent="." unique_id=1929629556 instance=ExtResource("3_tlwt5")]
+position = Vector2(114, 128)
+
+[node name="Bush5" parent="." unique_id=1066308181 instance=ExtResource("3_tlwt5")]
+position = Vector2(214, 15)
+
+[node name="Tree" parent="." unique_id=193434486 instance=ExtResource("4_aqk2v")]
+position = Vector2(212, 140)
+
+[node name="Tree2" parent="." unique_id=481458855 instance=ExtResource("4_aqk2v")]
+position = Vector2(192, 153)
+
+[node name="Tree3" parent="." unique_id=918425037 instance=ExtResource("4_aqk2v")]
+position = Vector2(66, 174)
+
+[node name="Tree4" parent="." unique_id=2010062624 instance=ExtResource("4_aqk2v")]
+position = Vector2(329, 39)
+
+[node name="Grass" parent="." unique_id=216709839 instance=ExtResource("7_pkg7o")]
+position = Vector2(121, 202)
+
+[node name="Grass2" parent="." unique_id=869835196 instance=ExtResource("7_pkg7o")]
+position = Vector2(102, 203)
+
+[node name="Grass3" parent="." unique_id=1366032178 instance=ExtResource("7_pkg7o")]
+position = Vector2(207, 247)
+
+[node name="Grass4" parent="." unique_id=390087210 instance=ExtResource("7_pkg7o")]
+position = Vector2(141, 94)
+
+[node name="Grass5" parent="." unique_id=1341011936 instance=ExtResource("7_pkg7o")]
+position = Vector2(161, 94)
+
+[node name="BatEnemy" parent="." unique_id=1546405335 instance=ExtResource("8_gbfbk")]
+position = Vector2(571, 130)
+stats = SubResource("Resource_k3n1d")
+
+[node name="BatEnemy2" parent="." unique_id=1699634173 instance=ExtResource("8_gbfbk")]
+position = Vector2(49, 123)
+stats = SubResource("Resource_2o6r5")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1115769867]
+
+[node name="HeartsUI" parent="CanvasLayer" unique_id=747046854 instance=ExtResource("10_wse8f")]
+offset_left = 4.0
+offset_top = 4.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1132423417]
+stream = ExtResource("11_ic0uy")
+autoplay = true
+bus = &"Music"
+parameters/looping = true
+
+[node name="Pauser" parent="." unique_id=513063714 instance=ExtResource("12_k3n1d")]

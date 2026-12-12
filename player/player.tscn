@@ -2,16 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://d3modkqogkhv2" path="res://player/player.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://7w7jvo213ght" path="res://player/player.gd" id="1_rkbax"]
-[ext_resource type="Script" uid="uid://0ydu5w1qfrhg" path="res://stats.gd" id="2_qjkh3"]
+[ext_resource type="Resource" uid="uid://7nvkg5ekksp" path="res://player/player_stats.tres" id="2_g6k8r"]
 [ext_resource type="Texture2D" uid="uid://da8fhp877mg02" path="res://shadows/medium_shadow.png" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://cm5w2ulityt3p" path="res://music_and_sounds/swipe.wav" id="4_boad6"]
 [ext_resource type="Script" uid="uid://bnl8p54axtwlx" path="res://damage_boxes/hitbox.gd" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://dgyurt7wfojex" path="res://music_and_sounds/evade.wav" id="5_rgyib"]
 [ext_resource type="Script" uid="uid://breooshsjx80x" path="res://damage_boxes/hurtbox.gd" id="6_g6k8r"]
-
-[sub_resource type="Resource" id="Resource_erta8"]
-script = ExtResource("2_qjkh3")
-health = 4
-max_health = 4
-metadata/_custom_type_script = "uid://0ydu5w1qfrhg"
+[ext_resource type="AudioStream" uid="uid://dae1xvdo4w5p2" path="res://music_and_sounds/hurt.wav" id="9_hg6s5"]
 
 [sub_resource type="Animation" id="Animation_oul6g"]
 length = 0.001
@@ -104,6 +101,35 @@ tracks/2/keys = {
 "update": 1,
 "values": [Vector2(0, 1)]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHitbox")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"clear_hit_targets"
+}]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_boad6")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_2ieo8"]
 resource_name = "attack_left"
@@ -145,6 +171,35 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(-1, 0)]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHitbox")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"clear_hit_targets"
+}]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_boad6")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_ebec5"]
 resource_name = "attack_right"
@@ -186,6 +241,35 @@ tracks/2/keys = {
 "update": 0,
 "values": [Vector2(1, 0)]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHitbox")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"clear_hit_targets"
+}]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_boad6")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_yllr7"]
 resource_name = "attack_up"
@@ -227,6 +311,35 @@ tracks/2/keys = {
 "update": 1,
 "values": [Vector2(0, -1)]
 }
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("SwordHitbox")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"clear_hit_targets"
+}]
+}
+tracks/4/type = "audio"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AudioStreamPlayer")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_boad6")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/4/use_blend = true
 
 [sub_resource type="Animation" id="Animation_32hag"]
 resource_name = "roll_down"
@@ -256,6 +369,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_rgyib")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_tqiix"]
 resource_name = "roll_left"
@@ -285,6 +413,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_rgyib")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_kb6p2"]
 resource_name = "roll_right"
@@ -314,6 +457,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_rgyib")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_wodsf"]
 resource_name = "roll_up"
@@ -343,6 +501,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_rgyib")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_hg6s5"]
 resource_name = "run_down"
@@ -729,7 +902,7 @@ size = Vector2(7, 8)
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_rkbax")
-stats = SubResource("Resource_erta8")
+stats = ExtResource("2_g6k8r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1441086225]
 position = Vector2(0, -7)
@@ -768,6 +941,7 @@ collision_layer = 16
 collision_mask = 16
 script = ExtResource("4_yw30f")
 knockback_direction = Vector2(1, 0)
+stores_hit_targets = true
 metadata/_custom_type_script = "uid://bnl8p54axtwlx"
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="SwordHitbox" unique_id=380909918]
@@ -784,5 +958,11 @@ metadata/_custom_type_script = "uid://breooshsjx80x"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1079423990]
 position = Vector2(-0.5, -3)
 shape = SubResource("RectangleShape2D_dwjmf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1773970677]
+bus = &"Sounds"
+
+[node name="HurtAudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1728782668]
+stream = ExtResource("9_hg6s5")
 
 [connection signal="hurt" from="Hurtbox" to="." method="_on_hurtbox_hurt"]

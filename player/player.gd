@@ -6,9 +6,12 @@ class_name Player extends CharacterBody2D
 @onready var playback = animation_tree.get("parameters/StateMachine/playback") as AnimationNodeStateMachinePlayback
 @onready var sword_hitbox: Hitbox = $SwordHitbox
 @onready var effect_animation_player: AnimationPlayer = $EffectAnimationPlayer
+@onready var hurt_audio_stream_player: AudioStreamPlayer = $HurtAudioStreamPlayer
+@onready var hit_audio_stream_player: AudioStreamPlayer = $HitAudioStreamPlayer
 
 const SPEED := 100.0
 const ROLL_SPEED := 125.0
+const HURT = preload("uid://dae1xvdo4w5p2")
 
 var input_vector := Vector2.ZERO
 var last_input_vector := Vector2.DOWN
@@ -39,6 +42,7 @@ func move_state(delta: float) -> void:
 		update_blend_position(direction_vector)
 		
 	if Input.is_action_just_pressed("attack"):
+		
 		playback.travel("AttackState")
 	
 	if Input.is_action_just_pressed("roll"):
@@ -62,4 +66,5 @@ func _on_hurtbox_hurt(other_hitbox: Hitbox) -> void:
 
 func hurt(other_hitbox: Hitbox) -> void:
 	stats.health -= other_hitbox.damage
+	hurt_audio_stream_player.play()
 	effect_animation_player.play("blink")
